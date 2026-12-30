@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#081c28" />
+    <title>Horizon • Pocket Rescue</title>
+    <link rel="icon" href="./icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Pocket Rescue">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <script defer src="./register-sw.js"></script>
+    <script type="module" crossorigin src="./assets/index-BDULwMFo.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BTDNVDEz.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cz-yDz62.css">
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      aria-label="Three-dimensional ocean rescue game"
+    ></canvas>
+    <div class="vignette"></div>
+    <header>
+      <a class="brand" href="#" aria-label="Horizon home">
+        <svg viewBox="0 0 56 32">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M14 17a14 14 0 0 1 28 0zM1 19h54l-4 3H5zm8 5h38l-4 3H13zm8 5h22l-4 3H21z"
+          />
+        </svg>
+        HORIZON <b>EDITION</b></a
+      >
+      <div class="top-right">
+        <a class="edition-link" href="./classic/">Classic Edition</a>
+        <span id="controller"></span>
+        <button id="sound" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            <path class="off" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button id="fullscreen" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+          </svg>
+        </button>
+        <button id="pause" aria-label="Pause">Ⅱ</button>
+      </div>
+    </header>
+    <main id="menu" class="panel">
+      <h1>POCKET <span>RESCUE</span></h1>
+      <div class="mode-heading">
+        SELECT MODE <span>BEST &nbsp; <strong id="best">0000</strong></span>
+      </div>
+      <nav id="modes" aria-label="Game modes"></nav>
+      <button id="launch" class="primary">
+        <svg viewBox="0 0 24 24">
+          <path fill="currentColor" d="M6 4v16l13-8z" /></svg
+        >DEPLOY RESCUE BOAT <kbd>↵</kbd>
+      </button>
+    </main>
+    <div id="location">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0" />
+        <circle cx="12" cy="10" r="3" /></svg
+      >BISCAYNE BAY <b>/</b> MIAMI, FL
+    </div>
+    <div id="touch">
+      <button id="left" aria-label="Steer left">←</button
+      ><button id="right" aria-label="Steer right">→</button
+      ><button id="dash">BOOST</button>
+    </div>
+    <section id="hud" hidden aria-label="Game status">
+      <div><small>RESCUE SCORE</small><strong id="score">0000</strong></div>
+      <div class="hud-center">
+        <small id="modeLabel">COAST GUARD</small
+        ><span id="mission">CATCH THE PARACHUTISTS</span>
+      </div>
+      <div class="hud-right">
+        <small id="healthLabel">RESCUE MARGIN</small
+        ><strong id="health">● ● ●</strong>
+      </div>
+    </section>
+    <div id="toast" role="status"></div>
+    <div id="boost" hidden>
+      <span>BOOST</span>
+      <div><i id="boostFill"></i></div>
+      <span id="boostLabel">READY</span>
+    </div>
+    <section
+      id="overlay"
+      hidden
+      class="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="overlayTitle"
+    >
+      <div class="overlay-inner">
+        <div class="eyebrow" id="overlayKicker">OPERATIONS ON HOLD</div>
+        <h2 id="overlayTitle">Take a breath.</h2>
+        <p id="summary"></p>
+        <button id="resume" class="primary">
+          RESUME OPERATION &nbsp; ↵ / ✕</button
+        ><button id="return" class="secondary">
+          RETURN TO COAST &nbsp; ESC / ○
+        </button>
+      </div>
+    </section>
+    <footer>
+      <span><kbd>←</kbd> <kbd>→</kbd> Steer</span
+      ><span><kbd>SPACE</kbd> Boost</span><span><kbd>ESC</kbd> Pause</span>
+    </footer>
+    <div id="fatal" hidden role="alert"></div>
+  </body>
+</html>
